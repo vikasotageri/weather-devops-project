@@ -19,6 +19,8 @@ app.get("/success", (req, res) => {
   res.sendFile(__dirname + "/public/success.html");
 });
 
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 5000;
 
-app.listen(port, console.log("Listening on port" + process.env.HOST));
+app.listen(port, '0.0.0.0', () => {
+  console.log("Listening on port " + port);
+});

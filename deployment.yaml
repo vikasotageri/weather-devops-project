@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+
+kind: Deployment
+
+metadata:
+  name: weather-k8s
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: weather-k8s
+
+  template:
+
+    metadata:
+      labels:
+        app: weather-k8s
+
+    spec:
+
+      containers:
+      - name: weather-container
+
+        image: weatherapp:v1
+
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 5000
